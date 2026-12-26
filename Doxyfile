@@ -1,0 +1,43 @@
+# Doxyfile for the Quadruped8DOF Arduino library.
+# Run from the repository root with: doxygen Doxyfile
+
+PROJECT_NAME           = "Quadruped8DOF"
+PROJECT_BRIEF          = "A configurable Arduino library for hobby-servo 8-DOF quadruped robots."
+OUTPUT_DIRECTORY       = doc
+
+# Source and Markdown input
+# Add src when the library skeleton exists. Keep local references out of the inputs.
+INPUT                  = README.md CONTRIBUTING.md project/PROJECT_SPEC.md project/CODING_STYLE.md project/STATUS.md \
+                         project/REFERENCE_INVENTORY.md project/TEST_PLAN.md project/decisions
+RECURSIVE              = YES
+FILE_PATTERNS          = *.h *.hpp *.cpp *.md
+
+# Main page and Markdown
+MARKDOWN_SUPPORT       = YES
+USE_MDFILE_AS_MAINPAGE = ./README.md
+
+# HTML output
+GENERATE_HTML          = YES
+HTML_OUTPUT            = html
+GENERATE_TREEVIEW      = YES
+DISABLE_INDEX          = YES
+
+# Do not generate LaTeX/PDF as part of the default documentation build.
+GENERATE_LATEX         = NO
+
+# Documentation extraction and diagnostics
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_NO_PARAMDOC       = YES
+WARN_AS_ERROR          = NO
+QUIET                  = NO
+
+# Source presentation
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = NO
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES

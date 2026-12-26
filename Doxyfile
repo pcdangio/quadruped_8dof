@@ -6,9 +6,9 @@ PROJECT_BRIEF          = "A configurable Arduino library for hobby-servo 8-DOF q
 OUTPUT_DIRECTORY       = doc
 
 # Source and Markdown input
-# Add src when the library skeleton exists. Keep local references out of the inputs.
+# Keep local references out of the inputs.
 INPUT                  = README.md CONTRIBUTING.md project/PROJECT_SPEC.md project/CODING_STYLE.md project/STATUS.md \
-                         project/REFERENCE_INVENTORY.md project/TEST_PLAN.md project/decisions
+                         project/REFERENCE_INVENTORY.md project/TEST_PLAN.md project/decisions src
 RECURSIVE              = YES
 FILE_PATTERNS          = *.h *.hpp *.cpp *.md
 

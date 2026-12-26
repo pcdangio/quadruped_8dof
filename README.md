@@ -2,7 +2,17 @@
 
 Quadruped8DOF is a standalone Arduino library in development for four-legged robots with eight hobby servos. Each leg has a proximal yaw joint and a distal knee pitch joint.
 
-**Project status** — The repository contains the engineering specification and development configuration. There is no usable library, public header, or example sketch yet. See the [verified development status](project/STATUS.md).
+**Project status** — The library skeleton compiles with the BasicUsage example. The public header has no motion API yet. See the [verified development status](project/STATUS.md).
+
+## Compile the example
+
+With Arduino CLI and the ESP8266 core installed, run this check from the repository root.
+
+```sh
+sh tests/arduino/compile_basic_usage.sh
+```
+
+The check builds `examples/BasicUsage` for NodeMCU 1.0 and verifies that Arduino selected this checkout. The sketch includes `<Quadruped8DOF.h>` and leaves `setup()` and `loop()` empty. No board connection is needed.
 
 ## Design goals
 

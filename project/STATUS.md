@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-**Checkpoint** — QD020 reference firmware compiled with the cached NodeMCU 1.0 board settings, 2026-12-26. Library implementation has not started.
+**Checkpoint** — Arduino library skeleton and BasicUsage compile check verified, 2026-12-26. No motion API is implemented.
 
 ## Repository baseline
 
@@ -19,15 +19,15 @@ The shared baseline includes the project documentation and development configura
 | `clang-format --version` and `clang-format -style=file -dump-config` | Standalone Ubuntu ClangFormat 18.1.3 accepted the repository configuration. |
 | EditorConfig | Python ctypes with libeditorconfig 0.12.7 resolved C++, Markdown, YAML and Makefile settings. No CLI on PATH. |
 | `git diff --check` and `git check-ignore -v` | Tracked diff passed. Generated output, build paths, local instructions and prototype are ignored. |
-| `arduino-cli version` and `arduino-lint --version` | Arduino CLI 1.6.1 (commit `36efbd95c`) and Arduino Lint 1.3.0 available. Library lint checks have not run. |
+| `arduino-cli version` and `arduino-lint --version` | Arduino CLI 1.6.1 (commit `36efbd95c`) and Arduino Lint 1.3.0 available. See the skeleton checks below. |
 | `arduino-cli core list` | Installed cores include `esp8266:esp8266` 3.1.2 and `arduino:avr` 1.8.8. Board support remains unverified. |
-| Native test framework | Undecided. No source, examples or tests exist yet. |
+| Native test framework | Undecided. No portable behavior to unit test yet. |
 
 ## Implementation
 
 | Component | Status |
 |---|---|
-| Arduino library skeleton | Not started |
+| Arduino library skeleton | BasicUsage compiled against the local checkout |
 | Public API | Not designed |
 | Core configuration/data types | Not started |
 | Coordinate transforms | Not started |
@@ -72,11 +72,38 @@ arduino-cli compile --fqbn "$fqbn" --build-path "$work/build" "$work/QuadBot_Reb
 
 Instruction RAM includes 32,768 bytes reserved for cache and 28,415 bytes of code. The core's `elf2bin.py` emitted Python `SyntaxWarning` messages for the escape sequence `\s` on lines 54 and 73. Compilation exited 0. Runtime memory and timing were unmeasured. No upload or hardware trial was performed. There are no native tests or library examples yet.
 
+## Arduino library skeleton
+
+Added the public entry header and source under `src/`, the BasicUsage example and a compile test. The metadata exposes the header and Doxygen reads `src/`. The sketch only includes the library. No public types or operations were added.
+
+From the repository root, the following checks passed.
+
+```sh
+sh tests/arduino/compile_basic_usage.sh
+g++ -Wall -Wextra -Werror -pedantic -fsyntax-only src/Quadruped8DOF.cpp
+clang-format --dry-run --Werror src/Quadruped8DOF.{h,cpp} examples/BasicUsage/BasicUsage.ino
+doxygen Doxyfile
+git diff --check
+```
+
+- Arduino CLI 1.6.1, ESP8266 core 3.1.2 and Xtensa GCC 10.3.0 (GNU++17) built `esp8266:esp8266:nodemcuv2` with default options and no external dependencies. The test uses a temporary build directory because the default cache was read-only. It checks the local `src` path in Arduino CLI's `libraries.cache`.
+- Flash code used 231,620 / 1,048,576 bytes, static RAM 28,008 / 80,192 bytes and instruction RAM including cache 59,143 / 65,536 bytes. The two core Python warnings recurred. These are whole-sketch totals. The reference firmware does not depend on the skeleton, so it was not rebuilt.
+- Host GCC 13.3.0 checked syntax only. ClangFormat 18.1.3 passed and Doxygen 1.9.8 generated documentation without warnings. No native unit tests, uploads or hardware trials were applicable.
+
+Arduino Lint 1.3.0 flagged the literal directory name `.` (LS003) and ignored prototype sketch (LD003) in the working tree. The library and example passed with zero warnings or errors in a named snapshot excluding ignored files. Lint requires network access for its index.
+
+```sh
+snapshot=$(mktemp -d)
+mkdir "$snapshot/quadruped_8dof"
+git ls-files -co --exclude-standard -z | tar --null -T - -cf - | tar -xf - -C "$snapshot/quadruped_8dof"
+arduino-lint --project-type library "$snapshot/quadruped_8dof"
+```
+
+Before release, replace the placeholder email, validate supported architectures and run Library Manager submission checks.
+
 ## Next milestone for approval
 
-Create a minimal Arduino library and compile a small example after baseline review.
-
-When the skeleton exists, add `src` to Doxygen inputs and declare `includes=Quadruped8DOF.h` only after the header exists. Before release, replace the placeholder email, validate the supported architectures and run Arduino Lint.
+Review portable core types, coordinate frames and positive joint directions, and select a native test framework before implementing the affected interfaces and tests.
 
 ## Update policy
 

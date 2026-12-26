@@ -1,0 +1,42 @@
+---
+BasedOnStyle: LLVM
+
+# Indentation and whitespace
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+ColumnLimit: 120
+
+# Braces and short statements
+BreakBeforeBraces: Allman
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+
+# Class and namespace layout
+AccessModifierOffset: -4
+IndentCaseLabels: false
+NamespaceIndentation: None
+FixNamespaceComments: true
+
+# Pointers, references, and expressions
+DerivePointerAlignment: false
+PointerAlignment: Right
+ReferenceAlignment: Right
+SpaceBeforeParens: ControlStatements
+BreakBeforeTernaryOperators: true
+
+# Includes and declarations
+SortIncludes: false
+IncludeBlocks: Preserve
+Cpp11BracedListStyle: true
+BinPackArguments: false
+BinPackParameters: false
+
+# Keep compact constructs readable rather than forcing one-line statements
+AllowAllArgumentsOnNextLine: false
+AllowAllParametersOfDeclarationOnNextLine: false

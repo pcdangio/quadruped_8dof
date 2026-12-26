@@ -50,14 +50,31 @@ Run relevant native tests for portable mathematics and control logic. Record exa
 - Update `project/STATUS.md` at milestone boundaries with verified results.
 - Record significant architecture decisions using the [ADR format](project/decisions/README.md). Update its index, the specification and affected tests together.
 
-## 5. Pull request/review expectations
+## 5. Branches, commits and pull requests
 
-A contribution should explain:
+### Branches and commits
 
-- What changed and why.
-- Any public API or compatibility impact.
-- Tests/builds performed and their results.
-- Known limitations or follow-up work.
+Use `feature/<component>/<description>` for component work or `feature/<description>` for broader changes. Use lowercase names and underscores between words. Target `develop` for integration or the parent feature branch for dependent work.
+
+Group related changes into coherent commits. Write each subject as `<component>: <description>` with a lowercase, concise description. Choose the dominant component when a commit spans several. Use `package` for repository configuration, metadata and tooling, and `project` for documents under `project/`.
+
+An example commit subject is `package: add pull request template`
+
+### Pull request format
+
+Use the exact branch names in the title `merge <source_branch> into <target_branch>`. For example, `merge feature/repo_init into develop`. Leave the PR number out of the title.
+
+Follow `.github/pull_request_template.md` for every PR. Use level-two Markdown headings in the following order. Include the first three sections even for a single change.
+
+1. **Summary** — Use concise bullets to explain the purpose and high-level outcome. Aim for two to five bullets.
+2. **Changes** — Group specific changes by component, even for a single component. Use a top-level bullet per component and nested bullets beginning with lowercase past-tense verbs. Format component names, paths and technical identifiers as inline code. Describe the resulting changes without repeating the commit log.
+3. **Verification** — List checks actually run and their results. Identify relevant skipped or blocked checks and explain why. Distinguish native tests, Arduino builds with target FQBN, hardware observations and documentation checks.
+4. **Breaking Changes** — Include only for compatibility impacts. Identify affected users, changed behavior or requirements, and migration steps.
+5. **Notes** — Include only for additional reviewer context such as known limitations, dependencies, resource impacts or deferred work.
+
+### Review and merge
+
+The repository owner reviews, approves and merges PRs on GitHub. Codex may prepare and submit authorized PRs and must leave approval and merging to the owner. Use the merge commit subject `merge <source_branch> into <target_branch> (PR<number>)`, for example `merge feature/repo_init into develop (PR1)`.
 
 Keep generated Doxygen output, build artifacts, IDE caches, credentials, and machine-specific paths out of commits.
 

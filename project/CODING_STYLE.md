@@ -59,10 +59,17 @@ The `.clang-format` file is authoritative for formatting choices supported by Cl
 
 ## 4. Files and headers
 
+### Shell scripts
+
+Comment each major operation so readers can follow the script by scanning the comments. Explain why a step is needed when its purpose is unclear. Skip line-by-line narration.
+
+### C++ files and headers
+
 - Use lowercase snake_case filenames for internal library code.
 - Prefer `.hpp` for C++ headers and `.cpp` for implementation.
 - Use the conventional Arduino public entry header `Quadruped8DOF.h`. Internal headers should use snake_case filenames.
 - Use project-prefixed include guards derived from relative paths, such as `QUADRUPED_8DOF_ROBOT_CONFIG_HPP`. Avoid reserved double underscores.
+- Close include guards with a plain `#endif` without a trailing comment.
 - Keep public headers self-contained and minimize dependencies.
 - Include the corresponding header first in implementation files.
 - Group includes with short comments, following the style of `rdk-core`, for example `// std`, `// Arduino`, `// external`, `// quadruped_8dof`, and `// gtest`.

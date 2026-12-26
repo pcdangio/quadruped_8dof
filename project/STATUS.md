@@ -2,7 +2,7 @@
 
 ## Current checkpoint
 
-**Checkpoint** — Project context established and local tool availability verified, 2026-12-26. Library implementation has not started.
+**Checkpoint** — QD020 reference firmware compiled with the cached NodeMCU 1.0 board settings, 2026-12-26. Library implementation has not started.
 
 ## Repository baseline
 
@@ -46,9 +46,35 @@ The shared baseline includes the project documentation and development configura
 - Inspected the original lesson, SpiderBot Enhanced and Dildz snapshots. ZIP comments identify the GitHub revisions. The extracted ACEBOTT standby table differs from the archive. SHA-256 comparison confirmed that the local prototype matches the external rebuilt sketch. Working behavior is owner-reported. No independent physical measurements or hardware results were established.
 - Checked local Markdown links and rendered documentation in a temporary directory. No library builds, unit tests or hardware trials were applicable to this documentation milestone.
 
+## Reference firmware build
+
+On 2026-12-26 at library revision `d441181`, Arduino CLI 1.6.1 (`36efbd95c`) compiled the unchanged [inventoried prototype](REFERENCE_INVENTORY.md) successfully. The temporary copy and the external sketch identified by the prior Arduino build cache both matched the inventory SHA-256. The FQBN below comes from that sketch's cached `build.options.json`. The flashed revision and settings remain unknown.
+
+The build used ESP8266 core 3.1.2, `xtensa-lx106-elf-g++` 10.3.0 and the core's bundled `libraries/ESP8266WiFi` 1.0 and `libraries/Servo` 1.0.2. It did not link Quadruped8DOF. The inventory's earlier build evidence gap is now closed for this configuration only.
+
+Run from the repository root with the ignored prototype available.
+
+```sh
+set -e
+work=$(mktemp -d)
+mkdir "$work/QuadBot_Rebuilt"
+cp project/.reference/prototype/QuadBot_Rebuilt.ino "$work/QuadBot_Rebuilt/"
+sha256sum "$work/QuadBot_Rebuilt/QuadBot_Rebuilt.ino"
+fqbn='esp8266:esp8266:nodemcuv2:led=2,baud=115200,xtal=80,eesz=4M2M,dbg=Disabled,lvl=None____,ip=lm2f,vt=flash,exception=disabled,stacksmash=disabled,wipe=none,ssl=all,mmu=3232,non32xfer=fast'
+arduino-cli compile --fqbn "$fqbn" --build-path "$work/build" "$work/QuadBot_Rebuilt"
+```
+
+| Region | Bytes used / available | Usage |
+|---|---:|---:|
+| Flash code (IROM) | 252,360 / 1,048,576 | 24% |
+| Static RAM | 30,068 / 80,192 | 37% |
+| Instruction RAM including cache | 61,183 / 65,536 | 93% |
+
+Instruction RAM includes 32,768 bytes reserved for cache and 28,415 bytes of code. The core's `elf2bin.py` emitted Python `SyntaxWarning` messages for the escape sequence `\s` on lines 54 and 73. Compilation exited 0. Runtime memory and timing were unmeasured. No upload or hardware trial was performed. There are no native tests or library examples yet.
+
 ## Next milestone for approval
 
-Reproduce the QD020 firmware build with the installed ESP8266 core. Use the rebuilt sketch identified in the [inventory](REFERENCE_INVENTORY.md) at `project/.reference/prototype/QuadBot_Rebuilt.ino`. Its header suggests NodeMCU 1.0. Confirm the original FQBN and board options before claiming a match. Compile an unchanged copy in a temporary sketch folder named `QuadBot_Rebuilt` and record the exact command, versions, result, flash and RAM figures. No firmware build or hardware test has been run here yet. Stop for review before creating the library skeleton.
+Create a minimal Arduino library and compile a small example after baseline review.
 
 When the skeleton exists, add `src` to Doxygen inputs and declare `includes=Quadruped8DOF.h` only after the header exists. Before release, replace the placeholder email, validate the supported architectures and run Arduino Lint.
 
